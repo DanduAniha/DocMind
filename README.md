@@ -160,6 +160,40 @@ DocMind uses a RAG architecture with MongoDB Atlas Vector Search for semantic re
 
 ---
 
+## ⚙️ Design Decisions
+
+| Parameter | Configuration |
+|---|---|
+| Embedding Model | gemini-embedding-001 |
+| Embedding Dimensions | 768 |
+| Chunk Size | 1500 characters |
+| Chunk Overlap | 150 characters |
+| Vector Database | MongoDB Atlas |
+| Vector Search | MongoDB Atlas Vector Search |
+| Similarity Metric | Cosine Similarity |
+| Top-K Retrieval | 5 chunks |
+| LLM | Google Gemini |
+
+### Why These Configurations?
+
+- Chunk Size (1500 characters): Divides large PDF documents into manageable sections for embedding and retrieval.
+- Chunk Overlap (150 characters): Maintains contextual continuity between consecutive chunks.
+- Embedding Model (gemini-embedding-001): Converts document chunks and user queries into numerical vector representations.
+- Embedding Dimensions (768):Uses 768-dimensional vectors for semantic representation.
+- Cosine Similarity: Measures similarity between query and document embeddings based on vector direction.
+- Top-K (5): Retrieves the five most relevant document chunks to provide context to the Gemini LLM.
+
+### Hallucination Handling
+
+DocMind uses a context-based prompting strategy to reduce unsupported AI responses.
+
+If the answer is not available in the retrieved context, the AI is instructed to clearly respond:
+
+"The information is not found in the uploaded document."
+
+This helps keep responses grounded in the uploaded document content.
+
+
 ## 🏗️ Project Structure
 
 ```text
@@ -217,7 +251,7 @@ Install the following before running the application:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/DocMind.git
+git clone https://github.com/DanduAniha/DocMind.git
 
 cd DocMind
 ```
