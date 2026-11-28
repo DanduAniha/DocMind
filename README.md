@@ -1,101 +1,72 @@
 # 🧠 DocMind – AI-Powered PDF Document Assistant
 
-DocMind is an AI-powered PDF document assistant built using the MERN stack, MongoDB Atlas Vector Search, and Google Gemini API.
+DocMind is a full-stack **Retrieval-Augmented Generation (RAG)** application. Upload PDFs, ask questions and get answers grounded in the document with source references, generate downloadable summaries, and compare two documents side by side.
 
-It allows users to upload PDF documents, ask questions about their content, generate AI-powered summaries, compare documents, and manage conversations through an interactive web application.
+Built with the MERN stack, **MongoDB Atlas Vector Search** for semantic retrieval, and the **Google Gemini API** for embeddings and answer generation.
 
-DocMind uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded documents and generate context-aware responses using a Large Language Model (LLM).
+<!-- Add after deployment: **🔗 Live Demo:** https://your-app.vercel.app -->
+
+---
+
+## 📑 Table of Contents
+
+- [Features](#-features)
+- [RAG Architecture](#-system-architecture--retrieval-augmented-generation-rag)
+- [Tech Stack](#️-tech-stack)
+- [Design Decisions](#️-design-decisions)
+- [Project Structure](#️-project-structure)
+- [Installation and Setup](#️-installation-and-setup)
+- [API Endpoints](#-api-endpoints)
+- [Security](#-security-implementation)
+- [Screenshots](#-application-screenshots)
+- [Future Enhancements](#-future-enhancements)
 
 ---
 
 ## 🚀 Features
 
-### 📄 1. PDF Document Management
-- Upload PDF documents.
-- Extract text from uploaded PDFs.
-- Automatically divide extracted content into smaller chunks.
-- Store document information and extracted content in MongoDB.
-- View all uploaded documents.
-- Delete uploaded documents.
-
-### 🤖 2. AI-Powered PDF Chat
-- Ask natural-language questions about uploaded PDFs.
-- Retrieve relevant information using semantic similarity search.
-- Generate context-aware answers using Google Gemini.
-- Display relevant source information.
-- Continue previous conversations.
-- Maintain individual chat histories.
-
-### 🔎 3. Semantic Search with MongoDB Atlas Vector Search
-- Convert document chunks into numerical vector embeddings.
-- Generate embeddings for user queries.
-- Store document embeddings in MongoDB.
-- Use MongoDB Atlas Vector Search to retrieve semantically similar document chunks.
-- Provide the most relevant document content to the Gemini LLM.
-
-### 📝 4. AI PDF Summarization
-- Generate AI-powered summaries from uploaded PDFs.
-- View generated summaries.
-- Download summaries as PDF files.
-
-### ⚖️ 5. AI-Powered PDF Comparison
-- Select two uploaded PDF documents.
-- Analyze their content using Gemini.
-- Generate a comparison report.
-- Identify similarities and differences between documents.
-
-### 🔐 6. User Authentication & Security
-- User registration and login.
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- Protected backend API routes.
-- User-specific document access.
-- User-specific conversation history.
-- Logout functionality.
-
-### 💬 7. Chat History Management
-- View previous conversations.
-- Continue existing conversations.
-- Delete individual conversations.
-- Maintain separate histories for different users.
+| Area | What it does |
+| ---- | ------------ |
+| 📄 **Document management** | Upload PDFs, extract text, split into chunks, view and delete documents |
+| 🤖 **AI chat (RAG)** | Ask questions about a PDF, get context-based answers with source information |
+| 🔎 **Semantic search** | Chunk and query embeddings compared using MongoDB Atlas Vector Search |
+| 📝 **Summarization** | Generate an AI summary of a document and download it as a PDF |
+| ⚖️ **Comparison** | Select two PDFs and get a report of their similarities and differences |
+| 💬 **Chat history** | Separate conversation history per document, resume any past conversation, delete conversations |
+| 🔐 **Authentication** | Register and login with bcrypt-hashed passwords and JWT, user-specific documents and chats |
 
 ---
 
 ## 🧠 System Architecture – Retrieval-Augmented Generation (RAG)
 
-DocMind uses a RAG architecture with MongoDB Atlas Vector Search for semantic retrieval and Google Gemini for embedding generation and AI response generation.
-
 ### Step 1: Document Ingestion
 
-1. User uploads a PDF document.
-2. Backend extracts text using PDF processing.
-3. Extracted text is divided into smaller chunks.
-4. Gemini embedding functionality converts each chunk into a numerical vector.
-5. Document chunks and their corresponding embeddings are stored in MongoDB.
+1. User uploads a PDF.
+2. Backend extracts the text using `pdf-parse`.
+3. Text is split into overlapping chunks.
+4. Each chunk is converted into a vector using the Gemini embedding model.
+5. Chunks and their embeddings are stored in MongoDB.
 
 ### Step 2: Query Embedding
 
-1. User asks a question about an uploaded document.
-2. The question is converted into a numerical embedding using the embedding model.
-3. This query embedding represents the semantic meaning of the user's question.
+1. User asks a question about a document.
+2. The question is converted into a vector using the same embedding model.
 
 ### Step 3: Vector Similarity Search
 
-1. The query embedding is sent to MongoDB Atlas Vector Search.
-2. Vector Search compares the query vector with stored document vectors.
-3. The most semantically similar document chunks are retrieved.
-4. Relevant text chunks are selected as context.
+1. The query vector is sent to MongoDB Atlas Vector Search.
+2. Atlas compares it with the stored chunk vectors using cosine similarity.
+3. The top 5 most similar chunks are retrieved as context.
 
 ### Step 4: LLM Response Generation
 
-1. Retrieved document context and the user's question are passed to the Gemini LLM.
-2. Gemini processes the provided context.
-3. A context-aware response is generated.
-4. The answer and relevant source information are displayed to the user.
+1. The retrieved chunks and the user's question are sent to Gemini in a single prompt.
+2. Gemini answers using only the provided context.
+3. The answer and its source chunks are shown to the user.
 
 ### Complete RAG Workflow
 
-```text
+```
               DOCUMENT INGESTION
                       |
                  Upload PDF
@@ -129,74 +100,62 @@ DocMind uses a RAG architecture with MongoDB Atlas Vector Search for semantic re
               Display to User
 ```
 
-### Technologies Behind RAG
-
-| Component | Responsibility |
-|---|---|
-| PDF Processing | Extracts text from PDF documents |
-| Chunking | Divides large text into smaller sections |
-| Gemini Embeddings | Converts text into numerical vectors |
-| MongoDB Atlas Vector Search | Performs semantic similarity retrieval |
-| Gemini LLM | Generates context-aware answers |
-| RAG | Connects retrieval with AI generation |
-
 ---
 
 ## 🛠️ Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | React.js, Vite, CSS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| Vector Search | MongoDB Atlas Vector Search |
-| AI & LLM | Google Gemini API |
-| Embeddings | Gemini Embedding Model |
+| Category        | Technologies                         |
+| --------------- | ------------------------------------ |
+| Frontend        | React.js, Vite, CSS                  |
+| Backend         | Node.js, Express.js                  |
+| Database        | MongoDB, Mongoose                    |
+| Vector Search   | MongoDB Atlas Vector Search          |
+| AI & LLM        | Google Gemini API                    |
+| Embeddings      | gemini-embedding-001                 |
 | AI Architecture | Retrieval-Augmented Generation (RAG) |
-| Authentication | JWT, bcrypt |
-| PDF Processing | pdf-parse, PDFKit |
-| API Testing | Postman |
-| Version Control | Git, GitHub |
+| Authentication  | JWT, bcrypt                          |
+| PDF Processing  | pdf-parse, PDFKit                    |
+| API Testing     | Postman                              |
+| Version Control | Git, GitHub                          |
+
+<!-- Add the exact Gemini LLM model name used for answers, e.g. in the AI & LLM row -->
 
 ---
 
 ## ⚙️ Design Decisions
 
-| Parameter | Configuration |
-|---|---|
-| Embedding Model | gemini-embedding-001 |
-| Embedding Dimensions | 768 |
-| Chunk Size | 1500 characters |
-| Chunk Overlap | 150 characters |
-| Vector Database | MongoDB Atlas |
-| Vector Search | MongoDB Atlas Vector Search |
-| Similarity Metric | Cosine Similarity |
-| Top-K Retrieval | 5 chunks |
-| LLM | Google Gemini |
+| Parameter            | Configuration               |
+| -------------------- | --------------------------- |
+| Embedding Model      | gemini-embedding-001        |
+| Embedding Dimensions | 768                         |
+| Chunk Size           | 1500 characters             |
+| Chunk Overlap        | 150 characters (10%)        |
+| Vector Database      | MongoDB Atlas               |
+| Similarity Metric    | Cosine similarity           |
+| Top-K Retrieval      | 5 chunks                    |
+| LLM                  | Google Gemini               |
 
-### Why These Configurations?
+### Why these values?
 
-- Chunk Size (1500 characters): Divides large PDF documents into manageable sections for embedding and retrieval.
-- Chunk Overlap (150 characters): Maintains contextual continuity between consecutive chunks.
-- Embedding Model (gemini-embedding-001): Converts document chunks and user queries into numerical vector representations.
-- Embedding Dimensions (768):Uses 768-dimensional vectors for semantic representation.
-- Cosine Similarity: Measures similarity between query and document embeddings based on vector direction.
-- Top-K (5): Retrieves the five most relevant document chunks to provide context to the Gemini LLM.
+- **Chunk size (1500 characters):** roughly a paragraph or two (about 250 words). Large enough to keep a complete idea together, small enough that five chunks fit comfortably in the LLM prompt.
+- **Chunk overlap (150 characters):** stops a sentence or idea from being cut in half at a chunk boundary, so the context is not lost between neighbouring chunks.
+- **Embedding dimensions (768):** `gemini-embedding-001` supports reduced output sizes. 768 dimensions keeps vectors smaller than the full-size output, which reduces storage and speeds up search, with little loss in retrieval quality for document Q&A.
+- **Cosine similarity:** compares the direction of two vectors rather than their length, which suits text embeddings where meaning matters more than magnitude.
+- **Top-K = 5:** too few chunks can miss the answer, too many add irrelevant text to the prompt and increase the chance of a confused answer.
 
 ### Hallucination Handling
 
-DocMind uses a context-based prompting strategy to reduce unsupported AI responses.
+DocMind uses a context-based prompting strategy. The model is instructed to answer only from the retrieved chunks. If the answer is not in the context, it must reply:
 
-If the answer is not available in the retrieved context, the AI is instructed to clearly respond:
+> "The information is not found in the uploaded document."
 
-"The information is not found in the uploaded document."
+This keeps answers grounded in the uploaded document.
 
-This helps keep responses grounded in the uploaded document content.
-
+---
 
 ## 🏗️ Project Structure
 
-```text
+```
 DocMind/
 │
 ├── backend/
@@ -230,6 +189,7 @@ DocMind/
 │   ├── package.json
 │   └── vite.config.js
 │
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
@@ -240,184 +200,170 @@ DocMind/
 
 ### Prerequisites
 
-Install the following before running the application:
-
-- Node.js
-- npm
+- Node.js and npm
 - MongoDB Atlas account
 - Google Gemini API key
 - Git
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/DanduAniha/DocMind.git
-
 cd DocMind
 ```
 
-### 2. Backend Installation
+### 2. Backend setup
 
 ```bash
 cd backend
-
 npm install
 ```
 
-Create a `.env` file inside the backend directory.
-
-Add the following environment variables:
+Create a `.env` file inside the `backend` folder:
 
 ```env
 PORT=5000
-
 MONGO_URI=your_mongodb_connection_string
-
 GEMINI_API_KEY=your_gemini_api_key
-
 JWT_SECRET=your_secure_jwt_secret
-
 JWT_EXPIRES_IN=1d
 ```
 
-Replace the placeholder values with your actual credentials.
-
-Start the backend server:
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-### 3. Frontend Installation
+### 3. Create the Atlas Vector Search index
+
+In MongoDB Atlas, create a Vector Search index on the collection that stores the chunk embeddings. The index must match the embedding size used in this project:
+
+```json
+{
+  "fields": [
+    {
+      "type": "vector",
+      "path": "embedding",
+      "numDimensions": 768,
+      "similarity": "cosine"
+    }
+  ]
+}
+```
+
+> Use the same field name that your chunk schema uses for the embedding array.
+
+### 4. Frontend setup
 
 Open another terminal:
 
 ```bash
 cd frontend
-
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
-
-```text
-http://localhost:5173
-```
+Open the URL shown by Vite, usually `http://localhost:5173`.
 
 ---
 
 ## 🔗 API Endpoints
 
-All protected endpoints require a valid JWT token.
+All protected endpoints require a valid JWT token:
 
-### Authentication APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Authenticate user |
-
-### Document APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/documents` | Upload a PDF |
-| GET | `/api/documents` | Retrieve user documents |
-| DELETE | `/api/documents/:documentId` | Delete a document |
-| POST | `/api/documents/compare` | Compare two PDFs |
-| POST | `/api/documents/:documentId/summary` | Generate PDF summary |
-| POST | `/api/documents/:documentId/summary/download` | Download summary PDF |
-
-### Chat APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/chat` | Ask questions about a PDF |
-| GET | `/api/chat/history` | Retrieve chat history |
-| DELETE | `/api/chat/history/:conversationId` | Delete a conversation |
-
-### Authorization Header
-
-```text
+```
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
+
+### Authentication
+
+| Method | Endpoint             | Description         |
+| ------ | -------------------- | ------------------- |
+| POST   | `/api/auth/register` | Register a new user |
+| POST   | `/api/auth/login`    | Authenticate user   |
+
+### Documents
+
+| Method | Endpoint                                      | Description             |
+| ------ | --------------------------------------------- | ----------------------- |
+| POST   | `/api/documents`                              | Upload a PDF            |
+| GET    | `/api/documents`                              | Retrieve user documents |
+| DELETE | `/api/documents/:documentId`                  | Delete a document       |
+| POST   | `/api/documents/compare`                      | Compare two PDFs        |
+| POST   | `/api/documents/:documentId/summary`          | Generate PDF summary    |
+| POST   | `/api/documents/:documentId/summary/download` | Download summary PDF    |
+
+### Chat
+
+| Method | Endpoint                            | Description               |
+| ------ | ----------------------------------- | ------------------------- |
+| POST   | `/api/chat`                         | Ask questions about a PDF |
+| GET    | `/api/chat/history`                 | Retrieve chat history     |
+| DELETE | `/api/chat/history/:conversationId` | Delete a conversation     |
 
 ---
 
 ## 🔒 Security Implementation
 
-- Passwords are hashed using bcrypt before database storage.
-- JWT tokens authenticate users.
-- Protected routes restrict unauthorized API access.
-- Documents are associated with their respective users.
-- Conversation history is isolated between users.
-- API keys and environment variables are excluded from Git version control.
+- Passwords are hashed with bcrypt before being stored.
+- JWT tokens authenticate users and protect backend routes.
+- Documents and conversations are linked to their owner, so users only see their own data.
+- API keys and environment variables are excluded from version control via `.gitignore`.
 
 ---
-
-
-
 
 ## 📸 Application Screenshots
 
 ### Login & Registration
-![Login](screenshots/login.png)
+
+[![Login](https://github.com/DanduAniha/DocMind/raw/main/screenshots/login.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/login.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+
+[![Dashboard](https://github.com/DanduAniha/DocMind/raw/main/screenshots/dashboard.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/dashboard.png)
 
 ### AI PDF Chat
-![Document Chat](screenshots/document-chat.png)
+
+[![Document Chat](https://github.com/DanduAniha/DocMind/raw/main/screenshots/document-chat.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/document-chat.png)
 
 ### My Documents
-![My Documents](screenshots/my-documents.png)
+
+[![My Documents](https://github.com/DanduAniha/DocMind/raw/main/screenshots/my-documents.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/my-documents.png)
 
 ### AI Summary
-![AI Summary](screenshots/ai-summary.png)
+
+[![AI Summary](https://github.com/DanduAniha/DocMind/raw/main/screenshots/ai-summary.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/ai-summary.png)
 
 ### PDF Comparison
-![PDF Comparison](screenshots/pdf-comparison.png)
+
+[![PDF Comparison](https://github.com/DanduAniha/DocMind/raw/main/screenshots/pdf-comparison.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/pdf-comparison.png)
 
 ### Chat History
-![Chat History](screenshots/chat-history.png)
 
+[![Chat History](https://github.com/DanduAniha/DocMind/raw/main/screenshots/chat-history.png)](https://github.com/DanduAniha/DocMind/blob/main/screenshots/chat-history.png)
 
 ---
 
+<!--
+## 📊 Evaluation
+Tested on [X] PDFs with [Y] questions.
+- Average response time: [Z] seconds
+- Answers grounded in the correct source chunk: [N] out of [Y]
+Uncomment and fill in with your real numbers after testing.
+-->
+
 ## 🔮 Future Enhancements
 
-- AI-generated MCQs from uploaded documents.
-- Interactive document-based quizzes.
-- AI-generated study notes.
-- Support for additional document formats.
-- Cloud deployment and scalability improvements.
+- Cloud deployment (Vercel + Render)
+- AI-generated MCQs and quizzes from uploaded documents
+- AI-generated study notes
+- Support for additional document formats
 
 ---
 
 ## 👩‍💻 Author
 
-Dandu Aniha
+**Dandu Aniha** – Computer Science and Engineering student
 
-Computer Science and Engineering Student
-
-GitHub: https://github.com/DanduAniha
-
----
-
-## ⭐ Project Highlights
-
-- Full-stack MERN application.
-- Retrieval-Augmented Generation (RAG).
-- Semantic retrieval using MongoDB Atlas Vector Search.
-- Gemini-based embeddings and LLM integration.
-- Secure JWT authentication.
-- Multi-user document and conversation management.
-- AI-powered PDF summarization and comparison.
-
-DocMind – Making Document Understanding Smarter with AI.
+GitHub: [DanduAniha](https://github.com/DanduAniha)
