@@ -1,0 +1,29 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploaded and generated files
+backend/uploads/*
+backend/temp/
+backend/generated/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
