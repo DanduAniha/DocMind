@@ -1,10 +1,10 @@
 # 🧠 DocMind – AI-Powered PDF Document Assistant
 
-**DocMind** is an AI-powered PDF document assistant built using the MERN stack, MongoDB Atlas Vector Search, and Google Gemini API.
+DocMind is an AI-powered PDF document assistant built using the MERN stack, MongoDB Atlas Vector Search, and Google Gemini API.
 
 It allows users to upload PDF documents, ask questions about their content, generate AI-powered summaries, compare documents, and manage conversations through an interactive web application.
 
-DocMind uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from uploaded documents and generate context-aware responses using a Large Language Model (LLM).
+DocMind uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from uploaded documents and generate context-aware responses using a Large Language Model (LLM).
 
 ---
 
@@ -361,9 +361,7 @@ Authorization: Bearer YOUR_JWT_TOKEN
 
 ---
 
-## 📸 Application Screenshots
 
-Screenshots of the following application pages can be added here:
 
 
 ## 📸 Application Screenshots
